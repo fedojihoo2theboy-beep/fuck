@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>음지의 정점</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100%;
+  }
+
+  body {
+    font-family: '궁서', monospace;
+    background-blend-mode: screen;
+    animation: rainbowFlash 5s linear infinite;
+  }
+
+  #text {
+    position: absolute;
+    font-size: 3em;
+    font-weight: bold;
+    color: white;
+    user-select: none;
+    left: 0;
+    top: 0;
+  }
+</style>
+</head>
+<body>
+<div id="text">음지의 정점에 설 남자</div>
+
+<script>
+  const text = document.getElementById('text');
+
+  // 글씨 초기 위치
+  let x = Math.random() * (window.innerWidth - text.offsetWidth);
+  let y = Math.random() * (window.innerHeight - text.offsetHeight);
+
+  // 무작위 속도
+  let dx = (Math.random() * 6 + 2) * (Math.random() < 0.5 ? 1 : -1);
+  let dy = (Math.random() * 6 + 2) * (Math.random() < 0.5 ? 1 : -1);
+
+  function animateText() {
+    x += dx;
+    y += dy;
+
+    if(x <= 0 || x >= window.innerWidth - text.offsetWidth) dx = -dx;
+    if(y <= 0 || y >= window.innerHeight - text.offsetHeight) dy = -dy;
+
+    text.style.left = x + 'px';
+    text.style.top = y + 'px';
+
+    requestAnimationFrame(animateText);
+  }
+
+  animateText();
+
+  window.addEventListener('resize', () => {
+    if (x > window.innerWidth - text.offsetWidth) x = window.innerWidth - text.offsetWidth;
+    if (y > window.innerHeight - text.offsetHeight) y = window.innerHeight - text.offsetHeight;
+  });
+
+  // 배경 섬광 + 번지는 무지개
+  const body = document.body;
+  let hue = 0;
+
+  function animateBackground() {
+    hue += 1;
+    if(hue > 360) hue = 0;
+
+    body.style.background = `
+      radial-gradient(circle at top left, hsl(${hue},100%,50%), transparent 70%),
+      radial-gradient(circle at top right, hsl(${(hue+90)%360},100%,50%), transparent 70%),
+      radial-gradient(circle at bottom left, hsl(${(hue+180)%360},100%,50%), transparent 70%),
+      radial-gradient(circle at bottom right, hsl(${(hue+270)%360},100%,50%), transparent 70%)
+    `;
+
+    requestAnimationFrame(animateBackground);
+  }
+
+  animateBackground();
+</script>
+</body>
+</html>
